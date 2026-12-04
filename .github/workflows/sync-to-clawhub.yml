@@ -1,14 +1,21 @@
 name: Sync to ClawHub
 
+# 发布由 metadata.json 的版本号驱动：
+#   - 只有推送到 master 且 metadata.json 变化（即版本号升级）时才发布到 ClawHub 并打 GitHub Release；
+#   - 文档同步（reference/**，见 sync-docs.yml）、爬虫脚本、README 等改动不会触发，
+#     因为 ClawHub 不允许同一版本重复发布，未升版本的发布注定失败；
+#   - 同一版本已发过 Release 时直接跳过，重跑是幂等的；
+#   - 可在 Actions 页面手动触发（workflow_dispatch），用于失败重试。
 on:
   push:
     branches: [ master ]
     paths:
-      - 'SKILL.md'
       - 'metadata.json'
-      - 'README.md'
-      - 'scripts/**'
-      - 'reference/**'
+  workflow_dispatch:
+
+concurrency:
+  group: clawhub-publish
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -16,7 +23,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10  # 增加超时时间到 10 分钟
+    timeout-minutes: 10
 
     steps:
     - name: Checkout repository
@@ -25,7 +32,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '22'
 
     - name: Install ClawHub CLI
       run: npm install -g clawhub
@@ -40,46 +47,60 @@ jobs:
       id: version
       run: |
         VERSION=$(node -p "require('./metadata.json').version")
-        echo "version=$VERSION" >> $GITHUB_OUTPUT
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        echo "Publishing version: $VERSION"
+
+    - name: Check whether this version was already released
+      id: release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.version.outputs.version }}
+      run: |
+        if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          echo "exists=true" >> "$GITHUB_OUTPUT"
+          echo "Release v$VERSION already exists - nothing to publish."
+        else
+          echo "exists=false" >> "$GITHUB_OUTPUT"
+        fi
 
     - name: Publish to ClawHub
+      if: steps.release.outputs.exists == 'false'
       env:
         NODE_OPTIONS: "--max-old-space-size=4096"
+        VERSION: ${{ steps.version.outputs.version }}
+        SHA: ${{ github.sha }}
       run: |
-        echo "Publishing to ClawHub..."
-        
-        # 尝试发布（允许失败）
+        echo "Publishing v$VERSION to ClawHub..."
+        # 失败即失败：不再用 || true 掩盖，避免「流水线绿了但没发出去」
         clawhub publish . \
           --slug tushare-finance \
           --name "tushare-finance" \
-          --version ${{ steps.version.outputs.version }} \
-          --changelog "Automated sync from GitHub commit ${{ github.sha }}" \
-          --no-input || true
-        
-        # 等待一段时间让 ClawHub 处理
+          --version "$VERSION" \
+          --changelog "Automated sync from GitHub commit $SHA" \
+          --no-input
+
         echo "Waiting for ClawHub to process..."
         sleep 30
-        
-        # 验证是否发布成功
+
         echo "Verifying publication..."
-        if clawhub search tushare-finance | grep -q "v${{ steps.version.outputs.version }}"; then
-          echo "✅ Successfully published v${{ steps.version.outputs.version }} to ClawHub!"
+        if clawhub search tushare-finance | grep -q "v$VERSION"; then
+          echo "Successfully published v$VERSION to ClawHub!"
         else
-          echo "⚠️ Could not verify publication, but this may be due to ClawHub processing delay"
-          echo "ℹ️ Please check ClawHub manually: https://clawhub.com/skill/tushare-finance"
+          echo "::error::Could not verify v$VERSION on ClawHub. Check https://clawhub.com/skill/tushare-finance and re-run this workflow if needed."
+          exit 1
         fi
 
     - name: Create GitHub Release
-      uses: actions/create-release@v1
+      if: steps.release.outputs.exists == 'false'
       env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        tag_name: v${{ steps.version.outputs.version }}
-        release_name: Release v${{ steps.version.outputs.version }}
-        body: |
-          ## Changes
-          Automated release synced to ClawHub
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.version.outputs.version }}
+        SHA: ${{ github.sha }}
+      run: |
+        gh release create "v$VERSION" \
+          --repo "$GITHUB_REPOSITORY" \
+          --title "Release v$VERSION" \
+          --notes "## Changes
+        Automated release synced to ClawHub
 
-          Commit: ${{ github.sha }}
-        draft: false
-        prerelease: false
+        Commit: $SHA"
