@@ -23,9 +23,9 @@
 热门搜索
 
 - *1*交易日历
-- *2*调取数据
-- *3*全国电视剧备案公示数据
-- *4*龙虎榜机构交易单
+- *2*前十大流通股东
+- *3*调取数据
+- *4*前十大股东
 - *5*龙虎榜每日统计单
 
 
@@ -45,11 +45,11 @@
   - [ETF每日涨跌停价格](/document/2?doc_id=491)
   - [技术面因子(专业版)](/document/2?doc_id=359)
   - [ETF份额规模](/document/2?doc_id=408)
+  - [ETF实时参考](/document/2?doc_id=454)
   - [每日篮子组合(沪市PCF）](/document/2?doc_id=471)
   - [每日篮子组合(深市PCF）](/document/2?doc_id=472)
-  - [ETF实时参考](/document/2?doc_id=454)
-  - [ETF公告申购赎回清单明细(沪市)](/document/2?doc_id=535)
-  - [ETF公告申购赎回清单明细(深市)](/document/2?doc_id=536)
+  - [ETF申赎清单明细(沪市)](/document/2?doc_id=535)
+  - [ETF申赎清单明细(深市)](/document/2?doc_id=536)
 - [指数专题](/document/2?doc_id=93)
 - [公募基金](/document/2?doc_id=18)
 - [期货数据](/document/2?doc_id=134)
@@ -77,7 +77,6 @@
 | 名称 | 类型 | 必选 | 描述 |
 | --- | --- | --- | --- |
 | ts\_code | str | Y | 支持通配符方式，e.g. 5\*.SH、15\*.SZ、159101.SZ |
-| topic | str | Y | 分类参数，取上海ETF时，需要输入'HQ\_FND\_TICK'，参考下面例子 |
 
 注：ts\_code代码一定要带.SH/.SZ/.BJ后缀
 
@@ -95,9 +94,13 @@
 | vol | int | Y | 成交量（股） |
 | amount | int | Y | 成交金额（元） |
 | num | int | Y | 开盘以来成交笔数 |
-| ask\_volume1 | int | N | 委托卖盘（股） |
-| bid\_volume1 | int | N | 委托买盘（股） |
+| ask\_price1 | float | N | 委托卖价（元） |
+| ask\_volume1 | int | N | 委托卖量（股） |
+| bid\_price1 | float | N | 委托买价（元） |
+| bid\_volume1 | int | N | 委托买量（股） |
 | trade\_time | str | N | 交易时间 |
+
+注：“默认显示”为N的字段，需要在接口参数fields里指定才能输出
 
 **接口示例**
 
