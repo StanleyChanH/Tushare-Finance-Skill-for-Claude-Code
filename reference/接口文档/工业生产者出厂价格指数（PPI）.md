@@ -5,58 +5,6 @@
 
 ---
 
-[首页](/)
-[平台介绍](/document/1)
-[数据接口](/document/2)
-[数据工具](/webclient)
-[权限中心](/weborder/#/permission)
-[活动套餐](/weborder/#/combo)
-
-[登录/注册](/weborder/#/login)
-
-
-最近搜索
-
-
-清空
-
-热门搜索
-
-- *1*交易日历
-- *2*前十大流通股东
-- *3*调取数据
-- *4*前十大股东
-- *5*龙虎榜每日统计单
-
-
-暂无搜索结果
-
-- [股票数据](/document/2?doc_id=14)
-- [ETF专题](/document/2?doc_id=384)
-- [指数专题](/document/2?doc_id=93)
-- [公募基金](/document/2?doc_id=18)
-- [期货数据](/document/2?doc_id=134)
-- [现货数据](/document/2?doc_id=283)
-- [期权数据](/document/2?doc_id=157)
-- [债券专题](/document/2?doc_id=184)
-- [外汇数据](/document/2?doc_id=177)
-- [港股数据](/document/2?doc_id=190)
-- [美股数据](/document/2?doc_id=251)
-- [宏观经济](/document/2?doc_id=147)
-  - [国内宏观](/document/2?doc_id=224)
-    - [中国经济数据发布日程](/document/2?doc_id=461)
-    - [利率数据](/document/2?doc_id=148)
-    - [国民经济](/document/2?doc_id=225)
-    - [价格指数](/document/2?doc_id=226)
-      - [居民消费价格指数（CPI）](/document/2?doc_id=228)
-      - [工业生产者出厂价格指数（PPI）](/document/2?doc_id=245)
-    - [金融](/document/2?doc_id=240)
-    - [景气度](/document/2?doc_id=324)
-  - [国际宏观](/document/2?doc_id=217)
-- [大模型语料](/document/2?doc_id=142)
-- [量化因子库](/document/2?doc_id=485)
-- [自选组合](/document/2?doc_id=474)
-
 ## 工业生产者出厂价格指数
 
 ---
@@ -110,8 +58,8 @@
 | ppi\_cg\_adu\_accu | float | Y | PPI：生活资料：一般日用品类：累计同比 |
 | ppi\_cg\_dcg\_accu | float | Y | PPI：生活资料：耐用消费品类：累计同比 |
 
-  
-  
+
+
 
 **接口调用**
 
@@ -125,7 +73,7 @@ df = pro.cn_ppi(start_m='201905', end_m='202005')
 df = pro.cn_ppi(start_m='201905', end_m='202005', fields='month,ppi_yoy,ppi_mom,ppi_accu')
 ```
 
-  
+
 
 **数据样例**
 
@@ -145,20 +93,3 @@ df = pro.cn_ppi(start_m='201905', end_m='202005', fields='month,ppi_yoy,ppi_mom,
 11  201906    0.00   -0.30     0.30
 12  201905    0.60    0.20     0.40
 ```
-
-使用文档
-
-- [平台介绍](/document/1)
-- [数据接口](/document/2)
-
-关注我们
-
-- 公众号：waditu
-- Github：<https://github.com/waditu>
-- 微 博：<https://weibo.com/u/1304687120>
-
-© 2026 Tushare     
-ICP许可证: 京B2-20262336
-[京ICP备2026021642号-2](https://beian.miit.gov.cn)
-
-[京公网安备11011202101917号](http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202101917)

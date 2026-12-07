@@ -5,63 +5,6 @@
 
 ---
 
-[首页](/)
-[平台介绍](/document/1)
-[数据接口](/document/2)
-[数据工具](/webclient)
-[权限中心](/weborder/#/permission)
-[活动套餐](/weborder/#/combo)
-
-[登录/注册](/weborder/#/login)
-
-
-最近搜索
-
-
-清空
-
-热门搜索
-
-- *1*前十大流通股东
-- *2*交易日历
-- *3*调取数据
-- *4*前十大股东
-- *5*龙虎榜每日统计单
-
-
-暂无搜索结果
-
-- [股票数据](/document/2?doc_id=14)
-- [ETF专题](/document/2?doc_id=384)
-- [指数专题](/document/2?doc_id=93)
-- [公募基金](/document/2?doc_id=18)
-- [期货数据](/document/2?doc_id=134)
-- [现货数据](/document/2?doc_id=283)
-- [期权数据](/document/2?doc_id=157)
-- [债券专题](/document/2?doc_id=184)
-- [外汇数据](/document/2?doc_id=177)
-- [港股数据](/document/2?doc_id=190)
-- [美股数据](/document/2?doc_id=251)
-- [宏观经济](/document/2?doc_id=147)
-  - [国内宏观](/document/2?doc_id=224)
-    - [中国经济数据发布日程](/document/2?doc_id=461)
-    - [利率数据](/document/2?doc_id=148)
-      - [Shibor利率](/document/2?doc_id=149)
-      - [Shibor报价数据](/document/2?doc_id=150)
-      - [LPR贷款基础利率](/document/2?doc_id=151)
-      - [Libor利率](/document/2?doc_id=152)
-      - [Hibor利率](/document/2?doc_id=153)
-      - [温州民间借贷利率](/document/2?doc_id=173)
-      - [广州民间借贷利率](/document/2?doc_id=174)
-    - [国民经济](/document/2?doc_id=225)
-    - [价格指数](/document/2?doc_id=226)
-    - [金融](/document/2?doc_id=240)
-    - [景气度](/document/2?doc_id=324)
-  - [国际宏观](/document/2?doc_id=217)
-- [大模型语料](/document/2?doc_id=142)
-- [量化因子库](/document/2?doc_id=485)
-- [自选组合](/document/2?doc_id=474)
-
 ## LPR贷款基础利率
 
 ---
@@ -129,20 +72,3 @@ df = pro.shibor_lpr(start_date='20180101', end_date='20181130', fields='date,1y'
 19   20181105  4.31
 20   20181102  4.31
 ```
-
-使用文档
-
-- [平台介绍](/document/1)
-- [数据接口](/document/2)
-
-关注我们
-
-- 公众号：waditu
-- Github：<https://github.com/waditu>
-- 微 博：<https://weibo.com/u/1304687120>
-
-© 2026 Tushare     
-ICP许可证: 京B2-20262336
-[京ICP备2026021642号-2](https://beian.miit.gov.cn)
-
-[京公网安备11011202101917号](http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202101917)
