@@ -147,7 +147,12 @@ class TushareDocConverter:
 
     def _find_content(self, soup: BeautifulSoup) -> Optional[Tag]:
         # 按优先级尝试多种选择器
+        # 2026-12 起官网改版：正文在 section#document > div.document > div.content.col-md-9，
+        # 旧的编辑器 class 已不存在；兜底逻辑会选中整个 #page，把导航栏、搜索面板、页脚一并转进来。
         selectors = [
+            "#document div.document > div.content.col-md-9",
+            "#document div.document > div.content",
+            "section#document div.content.col-md-9",
             "div.tui-editor-contents",
             "div.te-preview",
             "div.markdown-body",
@@ -176,7 +181,35 @@ class TushareDocConverter:
             md_text = converter.convert_soup(el)
         else:
             md_text = self._fallback_convert(el)
-        return self._clean(md_text)
+        return self._strip_page_chrome(self._clean(md_text))
+
+    @staticmethod
+    def _strip_page_chrome(text: str) -> str:
+        """兜底剔除页面框架（顶部导航/搜索面板/页脚），只保留正文。
+
+        正常情况下 _find_content 已选中正文容器，这里不应有可剔除内容；
+        一旦官网再改版导致选择器失配，可避免 200+ 个文档同时出现导航噪音 diff。
+        """
+        lines = text.split("\n")
+
+        # 1) 头部：出现搜索面板标记时，从其后的第一个标题开始保留
+        hot = next((i for i, l in enumerate(lines) if "热门搜索" in l), None)
+        if hot is not None:
+            for i in range(hot, len(lines)):
+                if re.match(r"^#{1,6}\s+\S", lines[i]):
+                    lines = lines[i:]
+                    break
+
+        # 2) 页脚：「使用文档」/「关注我们」之后紧跟备案或版权信息
+        foot = next((i for i, l in enumerate(lines) if l.strip() in ("使用文档", "关注我们")), None)
+        if foot is not None and any(
+            ("ICP" in l or "©" in l or "公网安备" in l) for l in lines[foot:]
+        ):
+            lines = lines[:foot]
+
+        # 3) markdownify 把仅含空格的行输出成三个空格
+        lines = [l if l.strip() else "" for l in lines]
+        return "\n".join(lines).strip()
 
     def _fallback_convert(self, el: Tag) -> str:
         parts: List[str] = []
