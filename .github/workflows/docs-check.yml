@@ -1,0 +1,38 @@
+name: Docs Check
+
+on:
+  pull_request:
+    paths:
+      - "reference/接口文档/**"
+      - "scripts/crawl_docs.py"
+      - "scripts/check_docs.py"
+      - ".github/workflows/docs-check.yml"
+  push:
+    branches: [master]
+    paths:
+      - "reference/接口文档/**"
+      - "scripts/crawl_docs.py"
+      - "scripts/check_docs.py"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate crawled docs
+        run: python scripts/check_docs.py
+
+      - name: Allow an intentional mass clean-up
+        if: failure() && github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'mass-doc-change')
+        run: python scripts/check_docs.py --max-deletions 0
