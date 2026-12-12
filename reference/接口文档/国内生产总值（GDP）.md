@@ -5,57 +5,6 @@
 
 ---
 
-[首页](/)
-[平台介绍](/document/1)
-[数据接口](/document/2)
-[数据工具](/webclient)
-[权限中心](/weborder/#/permission)
-[活动套餐](/weborder/#/combo)
-
-[登录/注册](/weborder/#/login)
-
-
-最近搜索
-
-
-清空
-
-热门搜索
-
-- *1*交易日历
-- *2*前十大流通股东
-- *3*调取数据
-- *4*前十大股东
-- *5*龙虎榜每日统计单
-
-
-暂无搜索结果
-
-- [股票数据](/document/2?doc_id=14)
-- [ETF专题](/document/2?doc_id=384)
-- [指数专题](/document/2?doc_id=93)
-- [公募基金](/document/2?doc_id=18)
-- [期货数据](/document/2?doc_id=134)
-- [现货数据](/document/2?doc_id=283)
-- [期权数据](/document/2?doc_id=157)
-- [债券专题](/document/2?doc_id=184)
-- [外汇数据](/document/2?doc_id=177)
-- [港股数据](/document/2?doc_id=190)
-- [美股数据](/document/2?doc_id=251)
-- [宏观经济](/document/2?doc_id=147)
-  - [国内宏观](/document/2?doc_id=224)
-    - [中国经济数据发布日程](/document/2?doc_id=461)
-    - [利率数据](/document/2?doc_id=148)
-    - [国民经济](/document/2?doc_id=225)
-      - [国内生产总值（GDP）](/document/2?doc_id=227)
-    - [价格指数](/document/2?doc_id=226)
-    - [金融](/document/2?doc_id=240)
-    - [景气度](/document/2?doc_id=324)
-  - [国际宏观](/document/2?doc_id=217)
-- [大模型语料](/document/2?doc_id=142)
-- [量化因子库](/document/2?doc_id=485)
-- [自选组合](/document/2?doc_id=474)
-
 ## GDP数据
 
 ---
@@ -65,8 +14,8 @@
 限量：单次最大10000，一次可以提取全部数据  
 权限：用户积累600积分可以使用，具体请参阅[积分获取办法](https://tushare.pro/document/1?doc_id=13)
 
-  
-  
+
+
 
 **输入参数**
 
@@ -77,8 +26,8 @@
 | end\_q | str | N | 结束季度 |
 | fields | str | N | 指定输出字段（e.g. fields='quarter,gdp,gdp\_yoy'） |
 
-  
-  
+
+
 
 **输出参数**
 
@@ -94,8 +43,8 @@
 | ti | float | Y | 第三产业累计值（亿元） |
 | ti\_yoy | float | Y | 第三产业同比增速（%） |
 
-  
-  
+
+
 
 **接口调用**
 
@@ -109,7 +58,7 @@ df = pro.cn_gdp(start_q='2018Q1', end_q='2019Q3')
 df = pro.cn_gdp(start_q='2018Q1', end_q='2019Q3', fields='quarter,gdp,gdp_yoy')
 ```
 
-  
+
 
 **数据样例**
 
@@ -127,20 +76,3 @@ df = pro.cn_gdp(start_q='2018Q1', end_q='2019Q3', fields='quarter,gdp,gdp_yoy')
 150  1953Q4     824.0000   15.60    378.0000   1.90     192.5000  35.80     253.5000  27.30
 151  1952Q4     679.0000    None    342.9000   None     141.8000   None     194.3000   None
 ```
-
-使用文档
-
-- [平台介绍](/document/1)
-- [数据接口](/document/2)
-
-关注我们
-
-- 公众号：waditu
-- Github：<https://github.com/waditu>
-- 微 博：<https://weibo.com/u/1304687120>
-
-© 2026 Tushare     
-ICP许可证: 京B2-20262336
-[京ICP备2026021642号-2](https://beian.miit.gov.cn)
-
-[京公网安备11011202101917号](http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11011202101917)
