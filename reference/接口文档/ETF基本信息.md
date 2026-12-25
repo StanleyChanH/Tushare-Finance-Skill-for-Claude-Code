@@ -43,6 +43,9 @@
 | custod\_name | str | Y | 基金托管人名称 |
 | mgt\_fee | float | Y | 基金管理人收取的费用 |
 | etf\_type | str | Y | 基金投资通道类型（境内、QDII） |
+| etflof | str | N | ETF或LOF型基金 |
+|  |  |  |  |
+|  |  |  |  |
 
 **接口示例**
 
