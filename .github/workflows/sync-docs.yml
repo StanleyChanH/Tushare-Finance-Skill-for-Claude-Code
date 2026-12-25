@@ -86,6 +86,15 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
+      # 开 PR 前先把文档体检做一遍：PR 由 GITHUB_TOKEN 创建，pull_request 触发的
+      # docs-check.yml 会停在 action_required 等人批准，所以不能指望它把关。
+      # 这里检查的是工作区里即将提交的内容，删除行按相对 HEAD 的差异统计。
+      - name: Validate crawled docs
+        if: steps.changes.outputs.has_changes == 'true'
+        env:
+          DOCS_CHECK_DIFF_HEAD: 'true'
+        run: python scripts/check_docs.py
+
       - name: Create Pull Request
         if: steps.changes.outputs.has_changes == 'true'
         uses: peter-evans/create-pull-request@v6
