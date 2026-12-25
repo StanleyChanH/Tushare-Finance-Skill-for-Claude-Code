@@ -47,13 +47,19 @@ def main() -> int:
 
 
 def count_deletions() -> int:
-    """统计相对目标分支的删除行数；本地或非 PR 环境下返回 0。"""
-    base = os.environ.get("GITHUB_BASE_REF")
-    if not base:
-        return 0
+    """统计删除行数：PR 上相对目标分支；同步 workflow 里相对 HEAD 的工作区改动。
+
+    本地或既非 PR 也非同步 workflow 时返回 0。
+    """
+    if os.environ.get("DOCS_CHECK_DIFF_HEAD") == "true":
+        diff_args = ["git", "diff", "--numstat", "HEAD"]
+    else:
+        base = os.environ.get("GITHUB_BASE_REF")
+        if not base:
+            return 0
+        diff_args = ["git", "diff", "--numstat", f"origin/{base}...HEAD"]
     try:
-        out = subprocess.run(["git", "diff", "--numstat", f"origin/{base}...HEAD"],
-                             capture_output=True, text=True, check=True).stdout
+        out = subprocess.run(diff_args, capture_output=True, text=True, check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return 0
     return sum(int(cols[1]) for cols in (line.split("\t") for line in out.splitlines()) if len(cols) == 3 and cols[1].isdigit())
